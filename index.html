@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albert Ribas — Administrador de Sistemas e Infraestructura</title>
+<meta name="description" content="Portfolio técnico de Albert Ribas. Administración de sistemas, infraestructura industrial, proyectos IT/OT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14181D;
+    --surface:#1A1F26;
+    --surface-2:#1F252D;
+    --border:#2A3038;
+    --border-soft:#232931;
+    --text:#E4E7EB;
+    --text-dim:#8B96A3;
+    --text-faint:#5A6470;
+    --accent:#E8A33D;
+    --accent-dim:#8A6427;
+    --ok:#5FAE7A;
+    --ok-dim:#3A6E4C;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:1px;display:inline-block;}
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .scrollbar{
+    position:fixed;
+    top:0;
+    left:0;
+    height:2px;
+    width:0%;
+    background:var(--accent);
+    z-index:50;
+    transition:width .08s linear;
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:88px 0 56px;border-bottom:1px solid var(--border);}
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;margin-bottom:48px;}
+  .hero-id h1{
+    font-family:var(--mono);
+    font-size:clamp(34px,5vw,48px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.05;
+  }
+  .hero-id .role{
+    color:var(--text-dim);
+    font-size:16px;
+    margin-top:10px;
+    font-weight:500;
+  }
+  .hero-id .role span{color:var(--accent);}
+  .hero-links{display:flex;gap:10px;flex-wrap:wrap;}
+  .hero-links a{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-dim);
+    border:1px solid var(--border);
+    padding:8px 14px;
+    border-radius:3px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:border-color .15s, color .15s;
+  }
+  .hero-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+  .hero-links a svg{width:14px;height:14px;flex:none;}
+
+  /* brand strip — signature element */
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block;animation:pulse 2.2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+
+  .brandstrip{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:22px 24px;
+  }
+  .brandstrip-label{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--text-faint);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+  }
+  .brandrow{
+    display:flex;
+    align-items:stretch;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 14px;
+    border:1px solid var(--border);
+    border-radius:5px;
+    color:var(--text-dim);
+    font-size:13.5px;
+    font-weight:500;
+    transition:border-color .15s, color .15s;
+  }
+  .brand:hover{border-color:var(--accent-dim);color:var(--text);}
+  .brand svg{width:19px;height:19px;flex:none;color:var(--accent);}
+  .brand small{color:var(--text-faint);font-weight:400;font-size:12px;}
+
+  @media (max-width:640px){
+    .brandrow{gap:10px;}
+    .brand{padding:9px 12px;font-size:13px;}
+    .brand small{display:none;}
+  }
+
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0;border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .section-title{
+    font-family:var(--mono);
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:24px;
+    letter-spacing:-0.01em;
+  }
+  .about p{color:var(--text-dim);font-size:16px;max-width:640px;}
+  .about p + p{margin-top:14px;}
+
+  /* ---------- CASE STUDIES ---------- */
+  .case{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    margin-bottom:24px;
+    overflow:hidden;
+  }
+  .case-head{
+    padding:18px 24px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .case-head h3{font-size:18px;font-weight:600;}
+  .case-tag{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--accent);
+    border:1px solid var(--accent-dim);
+    background:rgba(232,163,61,0.08);
+    padding:4px 10px;
+    border-radius:3px;
+    letter-spacing:0.06em;
+    white-space:nowrap;
+  }
+  .case-body{padding:22px 24px;}
+  .case-row{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:16px;
+    padding:14px 0;
+    border-top:1px solid var(--border-soft);
+  }
+  .case-row:first-child{border-top:none;padding-top:0;}
+  .case-row dt{
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding-top:2px;
+  }
+  .case-row dd{color:var(--text-dim);font-size:15px;}
+  .case-row dd strong{color:var(--text);font-weight:600;}
+  @media (max-width:560px){
+    .case-row{grid-template-columns:1fr;gap:4px;}
+  }
+  .case-result{
+    margin-top:4px;
+    padding:14px 16px;
+    background:rgba(95,174,122,0.07);
+    border:1px solid var(--ok-dim);
+    border-radius:4px;
+    color:var(--text);
+    font-size:14.5px;
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+  }
+  .case-result .dot{background:var(--ok);margin-top:6px;}
+
+  /* ---------- STACK ---------- */
+  .stackgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+  .stackcat{background:var(--surface);padding:18px 20px;}
+  .stackcat h4{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .stackcat ul{list-style:none;}
+  .stackcat li{
+    color:var(--text-dim);
+    font-size:14px;
+    padding:3px 0;
+  }
+
+  /* ---------- FOOTER / CONTACT ---------- */
+  footer{padding:64px 0 88px;}
+  .contact-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:36px 32px;
+    text-align:center;
+  }
+  .contact-card h2{
+    font-family:var(--mono);
+    font-size:24px;
+    margin-bottom:10px;
+  }
+  .contact-card p{color:var(--text-dim);margin-bottom:24px;font-size:15px;}
+  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:13px;
+    border:1px solid var(--border);
+    padding:10px 18px;
+    border-radius:4px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color:var(--text);
+    transition:border-color .15s, color .15s;
+  }
+  .contact-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;}
+  .contact-links a svg{width:15px;height:15px;}
+  .contact-links a.primary{border-color:var(--accent-dim);color:var(--accent);}
+
+  .foot-note{
+    text-align:center;
+    margin-top:28px;
+    font-family:var(--mono);
+    font-size:11.5px;
+    color:var(--text-faint);
+    letter-spacing:0.04em;
+  }
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px;}
+    header.hero{padding:48px 0 36px;}
+    .hero-top{margin-bottom:32px;}
+    section{padding:44px 0;}
+  }
+
+  /* ---------- MOTION SYSTEM ---------- */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @keyframes growLine{
+    from{transform:scaleX(0);}
+    to{transform:scaleX(1);}
+  }
+  @keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0;}
+  }
+
+  .boot-item{opacity:0;animation:fadeUp .5s ease forwards;}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .55s ease, transform .55s ease;
+  }
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+
+  .reveal-row{
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .reveal-row.is-visible{opacity:1;transform:translateY(0);}
+
+  .section-title .rule{
+    display:inline-block;
+    width:0;
+    height:1px;
+    background:var(--border);
+    vertical-align:middle;
+    margin-left:14px;
+    transition:width .6s ease;
+  }
+  .section-title.is-visible .rule{width:80px;}
+
+  .stackcat{transition:background .15s ease, transform .15s ease;}
+  .stackcat:hover{background:var(--surface-2);transform:translateY(-2px);}
+
+  .case{transition:border-color .2s ease;}
+  .case:hover{border-color:var(--border-secondary, #3A4250);}
+
+  .cursor-blink{
+    display:inline-block;
+    width:9px;
+    height:1.05em;
+    background:var(--accent);
+    margin-left:4px;
+    vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .dot{animation:none;}
+    .boot-item{animation:none;opacity:1;}
+    .reveal, .reveal-row{opacity:1;transform:none;transition:none;}
+    .cursor-blink{animation:none;display:none;}
+    .section-title.is-visible .rule{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="scrollbar" id="scrollbar"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-id">
+        <h1 class="boot-item" style="animation-delay:.05s">Albert Ribas<span class="cursor-blink" id="cursor"></span></h1>
+        <p class="role boot-item" style="animation-delay:.22s">Helpdesk / Administrador de Sistemas — <span>Boadas 1880</span></p>
+      </div>
+      <nav class="hero-links boot-item" style="animation-delay:.36s">
+        <a href="https://github.com/AlbertITSec" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          github
+        </a>
+        <a href="https://www.linkedin.com/in/albertribasg/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14.82 0H1.18C.53 0 0 .53 0 1.18v13.64C0 15.47.53 16 1.18 16h13.64c.65 0 1.18-.53 1.18-1.18V1.18C16 .53 15.47 0 14.82 0zM4.75 13.4H2.4V6.2h2.35v7.2zM3.58 5.2c-.75 0-1.36-.61-1.36-1.36 0-.75.61-1.36 1.36-1.36.75 0 1.36.61 1.36 1.36 0 .75-.6 1.36-1.36 1.36zM13.6 13.4h-2.35V9.9c0-.84-.02-1.92-1.17-1.92-1.17 0-1.35.91-1.35 1.86v3.56H6.38V6.2h2.26v.98h.03c.31-.59 1.08-1.21 2.22-1.21 2.37 0 2.81 1.56 2.81 3.59v3.84z"/></svg>
+          linkedin
+        </a>
+        <a href="mailto:albert.itsec@gmail.com">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13A1.5 1.5 0 0 1 16 4.5v7A1.5 1.5 0 0 1 14.5 13h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3zm0 1.2v.32l6.5 4.55 6.5-4.55V4.2h-13zm13 1.62-6.13 4.3a.7.7 0 0 1-.74 0L1.5 6.82v4.68h13V5.82z"/></svg>
+          email
+        </a>
+      </nav>
+    </div>
+
+    <div class="brandstrip boot-item" style="animation-delay:.5s">
+      <span class="brandstrip-label">tecnologías con las que trabajo a diario</span>
+      <div class="brandrow">
+        <span class="brand boot-item" style="animation-delay:.62s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h18M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2M3 8v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8M7 13v7M17 13v7M7 20h10"/><circle cx="6.5" cy="10" r=".6" fill="currentColor" stroke="none"/><circle cx="9" cy="10" r=".6" fill="currentColor" stroke="none"/></svg>
+          <span>Aruba <small>· puntos de acceso WiFi</small></span>
+        </span>
+        <span class="brand boot-item" style="animation-delay:.70s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V6l-8-3z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+          <span>Fortinet <small>· firewall / VPN</small></span>
+        </span>
+        <span class="brand boot-item" style="animation-delay:.78s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="2.4"/><path d="M7.5 16.5a6.4 6.4 0 0 1 0-9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.7 19.3a10 10 0 0 1 0-14.6M19.3 4.7a10 10 0 0 1 0 14.6"/></svg>
+          <span>UniFi <small>· redes &amp; switching</small></span>
+        </span>
+        <span class="brand boot-item" style="animation-delay:.86s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="14" height="9" rx="1.2"/><path d="M17 9.5h2.3L21 12v3h-4M6 18.5h.01M9 18.5h.01" stroke-width="1.8"/><circle cx="7" cy="18.5" r="1.3"/><circle cx="16" cy="18.5" r="1.3"/></svg>
+          <span>Zebra <small>· PDAs &amp; etiquetado</small></span>
+        </span>
+        <span class="brand boot-item" style="animation-delay:.94s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3.5" width="16" height="6" rx="1"/><rect x="4" y="14.5" width="16" height="6" rx="1"/><circle cx="7.2" cy="6.5" r=".6" fill="currentColor" stroke="none"/><circle cx="7.2" cy="17.5" r=".6" fill="currentColor" stroke="none"/><path d="M11 6.5h6M11 17.5h6"/></svg>
+          <span>HPE <small>· servidores &amp; storage</small></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <section class="about reveal">
+    <p class="eyebrow">[ sys ] sobre mí</p>
+    <p>Técnico de sistemas que asumió la administración autónoma de la infraestructura industrial y de oficinas de una planta del sector alimentario tras la salida del equipo técnico senior. Gestiono sistemas Windows/Linux, redes, ERP y proyectos IT/OT de extremo a extremo.</p>
+    <p>No vengo del desarrollo puro: diseño la lógica y orquesto herramientas — incluida IA generativa — para construir soluciones internas funcionales cuando la infraestructura lo requiere. Mi enfoque es la continuidad operativa, no el código por el código.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">[ ops ] casos de estudio</p>
+    <h2 class="section-title reveal">Proyectos reales<span class="rule"></span></h2>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <h3>Continuidad de infraestructura tras éxodo del equipo técnico</h3>
+        <span class="case-tag">incidente crítico</span>
+      </div>
+      <div class="case-body">
+        <dl class="case-row reveal-row">
+          <dt>Problema</dt>
+          <dd>Baja simultánea de los dos técnicos senior del departamento y reducción de jornada del tercero. Riesgo real de parada operativa en planta y oficinas por falta de administración de sistemas.</dd>
+        </dl>
+        <dl class="case-row reveal-row">
+          <dt>Alcance</dt>
+          <dd>Infraestructura central completa: planta de producción, oficinas, servidores ERP, sistemas de etiquetado.</dd>
+        </dl>
+        <dl class="case-row reveal-row">
+          <dt>Diagnóstico</dt>
+          <dd>Auditoría exprés y mapeo de sistemas críticos locales para asumir el control de forma inmediata sin documentación previa heredada.</dd>
+        </dl>
+        <dl class="case-row reveal-row">
+          <dt>Acción</dt>
+          <dd>Asunción autónoma de la administración global de sistemas (<strong>90% de la infraestructura</strong>). Automatización de monitorización preventiva y reestructuración de la gestión de repuestos críticos.</dd>
+        </dl>
+        <div class="case-result reveal-row">
+          <span class="dot"></span>
+          <span><strong>Resultado:</strong> cero parada operativa durante la transición. Meses después, diseño y despliegue de una intranet con portal de averías para centralizar la gestión de incidencias de fábrica de forma digital.</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="case-head">
+        <h3>Despliegue tecnológico integral — nuevo almacén logístico</h3>
+        <span class="case-tag">proyecto it/ot</span>
+      </div>
+      <div class="case-body">
+        <dl class="case-row reveal-row">
+          <dt>Alcance</dt>
+          <dd>Conectividad y seguridad física desde cero del nuevo centro logístico de Palol de Onyar: muelles de carga automatizados e interconexión de red con la central.</dd>
+        </dl>
+        <dl class="case-row reveal-row">
+          <dt>Rol</dt>
+          <dd>Líder técnico del despliegue en el terreno. Coordinación directa de proveedores de infraestructura y seguridad (control de accesos IP con Meibit).</dd>
+        </dl>
+        <dl class="case-row reveal-row">
+          <dt>Stack</dt>
+          <dd>Arquitectura de red y routers, parametrización de periféricos de planta, sistema SGA en muelles de carga.</dd>
+        </dl>
+        <div class="case-result reveal-row">
+          <span class="dot"></span>
+          <span><strong>Resultado:</strong> apertura en fecha con <strong>cero paradas operativas</strong> y control de accesos unificado desde el primer día.</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <p class="eyebrow reveal">[ stack ] competencias técnicas</p>
+    <div class="stackgrid reveal">
+      <div class="stackcat">
+        <h4>Sistemas</h4>
+        <ul><li>Windows Server</li><li>Active Directory</li><li>Linux (admin)</li></ul>
+      </div>
+      <div class="stackcat">
+        <h4>Virtualización</h4>
+        <ul><li>VMware</li><li>Proxmox</li><li>Hyper-V</li></ul>
+      </div>
+      <div class="stackcat">
+        <h4>Redes</h4>
+        <ul><li>VLAN</li><li>Firewall</li><li>VPN</li><li>Arquitectura multi-sede</li></ul>
+      </div>
+      <div class="stackcat">
+        <h4>IT/OT &amp; IoT</h4>
+        <ul><li>OPC Router</li><li>PDAs industriales Zebra</li><li>Sistemas SGA</li></ul>
+      </div>
+      <div class="stackcat">
+        <h4>Desarrollo</h4>
+        <ul><li>PHP</li><li>SQL Server</li><li>Desarrollo asistido por IA</li></ul>
+      </div>
+      <div class="stackcat">
+        <h4>ERP / Industrial</h4>
+        <ul><li>SAP · EKON · ADA</li><li>BarTender</li><li>Impresión SATO</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <div class="contact-card">
+      <h2>¿Hablamos?</h2>
+      <p>Disponible para nuevas oportunidades en sistemas e infraestructura.</p>
+      <div class="contact-links">
+        <a class="primary" href="mailto:albert.itsec@gmail.com">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3h13A1.5 1.5 0 0 1 16 4.5v7A1.5 1.5 0 0 1 14.5 13h-13A1.5 1.5 0 0 1 0 11.5v-7A1.5 1.5 0 0 1 1.5 3zm0 1.2v.32l6.5 4.55 6.5-4.55V4.2h-13zm13 1.62-6.13 4.3a.7.7 0 0 1-.74 0L1.5 6.82v4.68h13V5.82z"/></svg>
+          albert.itsec@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/albertribasg/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14.82 0H1.18C.53 0 0 .53 0 1.18v13.64C0 15.47.53 16 1.18 16h13.64c.65 0 1.18-.53 1.18-1.18V1.18C16 .53 15.47 0 14.82 0zM4.75 13.4H2.4V6.2h2.35v7.2zM3.58 5.2c-.75 0-1.36-.61-1.36-1.36 0-.75.61-1.36 1.36-1.36.75 0 1.36.61 1.36 1.36 0 .75-.6 1.36-1.36 1.36zM13.6 13.4h-2.35V9.9c0-.84-.02-1.92-1.17-1.92-1.17 0-1.35.91-1.35 1.86v3.56H6.38V6.2h2.26v.98h.03c.31-.59 1.08-1.21 2.22-1.21 2.37 0 2.81 1.56 2.81 3.59v3.84z"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/AlbertITSec" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <p class="foot-note">girona, españa — albert ribas © 2026</p>
+  </footer>
+
+</div>
+
+<script>
+  // Scroll progress bar
+  var scrollbar = document.getElementById('scrollbar');
+  function updateScrollbar(){
+    var h = document.documentElement;
+    var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    scrollbar.style.width = (scrolled || 0) + '%';
+  }
+  window.addEventListener('scroll', updateScrollbar, { passive: true });
+  updateScrollbar();
+
+  // Hide hero typing cursor after boot sequence finishes
+  var cursor = document.getElementById('cursor');
+  if (cursor) {
+    setTimeout(function(){ cursor.style.display = 'none'; }, 1700);
+  }
+
+  // Scroll-reveal for sections, case studies, stack grid, footer
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+  // Sequential reveal of rows inside each case study (log-style step-through)
+  var caseArticles = document.querySelectorAll('.case');
+  var caseObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        var rows = entry.target.querySelectorAll('.reveal-row');
+        rows.forEach(function(row, i){
+          setTimeout(function(){ row.classList.add('is-visible'); }, i * 140);
+        });
+        caseObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '0px 0px -60px 0px' });
+  caseArticles.forEach(function(el){ caseObserver.observe(el); });
+</script>
+
+</body>
+</html>
